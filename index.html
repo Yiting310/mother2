@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>母親節快樂</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 第一幕：信封頁 -->
+    <div id="envelope-page" class="page">
+        <div class="envelope-wrapper" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-front"></div>
+            <div class="envelope-lid"></div>
+            <div class="heart"></div>
+        </div>
+        <p class="hint">有一封給媽咪的信<br>（點擊愛心打開）</p>
+    </div>
+
+    <!-- 第二幕：全螢幕信紙頁 (初始隱藏) -->
+    <div id="letter-page" class="page hidden">
+        <div class="letter">
+            <div class="photo-area">
+                <!-- 請在此替換你的照片網址 -->
+                <img src="yu.jpg" alt="給媽媽的照片">
+            </div>
+            <div class="text-area">
+                <h2>親愛的媽咪：</h2>
+                <div class="message">
+                    <p>母親節快樂！</p>
+                    <p>今年手指有點寫不了字 就用電子卡片代替</p>
+                    <p>要好好照顧身體 不要讓自己太累 雖然好像是那兩隻讓妳很累...哈哈哈 但還是要注意身體健康 才能陪我們很久很久</p>
+                    <p>仔細一看...其實妳都沒什麼變呢 還是一樣很漂亮喔!</p>
+                </div>
+                <p class="signature">愛妳的 女兒 敬上</p>
+            </div>
+            <button class="back-btn" onclick="location.reload()">離開</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+:root {
+    --primary-pink: #ff85a2;
+    --dark-pink: #f06292;
+    --bg-color: #fff0f3;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- 信封樣式 --- */
+.envelope-wrapper {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background-color: var(--dark-pink);
+    cursor: pointer;
+}
+
+.envelope-back {
+    position: absolute;
+    width: 100%; height: 100%;
+    background-color: var(--dark-pink);
+    z-index: 1;
+}
+
+.envelope-front {
+    position: absolute;
+    z-index: 3;
+    border-right: 140px solid var(--primary-pink);
+    border-left: 140px solid var(--primary-pink);
+    border-top: 90px solid transparent;
+    border-bottom: 90px solid var(--primary-pink);
+}
+
+.envelope-lid {
+    position: absolute;
+    top: 0; left: 0;
+    z-index: 4;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid var(--dark-pink);
+    transform-origin: top;
+    transition: transform 0.5s ease;
+}
+
+.open .envelope-lid {
+    transform: rotateX(180deg);
+}
+
+.heart {
+    position: absolute;
+    top: 90px; left: 50%;
+    width: 25px; height: 25px;
+    background: #ff5252;
+    z-index: 5;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.heart::before, .heart::after {
+    content: ''; width: 25px; height: 25px; background: #ff5252; border-radius: 50%; position: absolute;
+}
+.heart::before { left: -12px; }
+.heart::after { top: -12px; }
+
+.hint {
+    margin-top: 30px;
+    text-align: center;
+    color: var(--dark-pink);
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+/* --- 信紙樣式 (第二幕) --- */
+#letter-page {
+    background-color: var(--bg-color);
+    overflow-y: auto; /* 內容多時可滾動 */
+    padding: 20px 0;
+}
+
+.letter {
+    width: 90%;
+    max-width: 400px;
+    background: white;
+    padding: 30px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.photo-area img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.text-area h2 {
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+}
+
+.message p {
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.signature {
+    text-align: right;
+    font-weight: bold;
+    color: #333;
+    margin-top: 30px;
+}
+
+.back-btn {
+    margin-top: 20px;
+    background: var(--primary-pink);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
